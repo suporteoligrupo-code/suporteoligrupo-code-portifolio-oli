@@ -3,7 +3,7 @@ import Curriculo from "./curriculo";
 import "./curriculo.css";
 
 const title = "Lucas Oliveira | Gerente de Operações e Marketing";
-const description = "15 anos no varejo, do balcão à gerência. Conheça as campanhas, o plano de 90 dias e os sistemas que desenvolvi para vendas e atendimento.";
+const description = "15 anos no varejo, do balcão à gerência. Conheça as campanhas e os sistemas que desenvolvi para vendas, delivery e agendamentos.";
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: "/curriculo/" },

@@ -4,6 +4,8 @@ import jobs from "./career.json";
 
 const root = "/curriculo/";
 const cv = root + "Lucas_Oliveira_Curriculo.pdf";
+const printCv = root + "Lucas_Oliveira_Curriculo_Impressao.pdf";
+const studio = "https://gabi-lash-santa-isabel.vercel.app";
 const z = "https://zoinho-santa-isabel.vercel.app/";
 const linked = "https://br.linkedin.com/in/lucas-oliveira-790508310";
 const assets = root + "img/";
@@ -18,7 +20,13 @@ const systems = [
     action:"Comparar celulares", url:metro },
   { id:"zoinho", logo:"zoinho.svg", name:"Pizzaria do Zoinho", title:"Delivery interativo 3D",
     text:"Criei uma demonstração em que o cliente monta a pizza, vê o pedido em 3D e acompanha uma entrega simulada em Santa Isabel.",
-    action:"Montar uma pizza", url:z }
+    action:"Montar uma pizza", url:z },
+  { id:"gabi", logo:studio+"/marca.svg", name:"Studio Gabi Lash", title:"Agendamento de cílios",
+    text:"Criei uma agenda em que a cliente compara efeitos de cílios, como fio a fio e volume brasileiro. Na demonstração, você pode escolher um horário, remarcar ou cancelar sem fazer uma reserva real.",
+    action:"Testar a agenda", url:studio+"/demo/cliente" }
+];
+const effects = [
+  ["Fio a fio","natural"], ["Volume brasileiro","brasileiro"], ["Fox","fox"]
 ];
 const phones = [
   ["Moto G06","moto-g06"], ["POCO X8 Pro","poco-x8-pro"], ["Redmi Note 15 Pro","redmi-note-15-pro-5g"]
@@ -62,17 +70,22 @@ function Showcase(){
  const [index,select]=useState(0);
  const [mix,change]=useState(1);
  const [model,choose]=useState(0);
+ const [effect,selectEffect]=useState(0);
  const item=systems[index];
+ const lashes=item.id==="gabi";
  const pizza=item.id==="zoinho";
- const options=pizza ? ["Eldorado","Meio a meio","Marguerita"] : phones.map(p=>p[0]);
+ const options=pizza ? ["Eldorado","Meio a meio","Marguerita"] : (lashes ? effects : phones).map(p=>p[0]);
+ const active=pizza ? mix : lashes ? effect : model;
+ const update=pizza ? change : lashes ? selectEffect : choose;
+ const optionLabel=pizza ? "Trocar o sabor" : lashes ? "Trocar o efeito de cílios" : "Trocar o aparelho";
  const move=(dir:number)=>{
    const target=(index+dir+systems.length)%systems.length;
    select(target);
-   choose(target);
+   if(target<phones.length) choose(target);
  };
  return <div className="cv-poster" data-project={item.id} role="region" aria-label="Prévia dos sistemas desenvolvidos">
    <div className="cv-posttop">
-     <img alt={item.name} src={assets+item.logo}/>
+     <img alt={item.name} src={lashes?item.logo:assets+item.logo} referrerPolicy="no-referrer"/>
      <div className="cv-pager">
        <button type="button" onClick={()=>move(-1)} aria-label="Projeto anterior"><Icon name="back"/></button>
        <span>{count(index+1)} / {count(systems.length)}</span>
@@ -81,9 +94,11 @@ function Showcase(){
    </div>
    {pizza ? <div className="cv-food" data-mix={mix}>
      <div className="cv-pie"><img className="cv-tomato" src={assets+"marguerita.webp"} alt=""/><img className="cv-sausage" src={assets+"pizza.webp"} alt=""/></div>
+   </div> : lashes ? <div className="cv-device cv-lash">
+     <img key={effects[effect][1]} src={studio+"/img/"+effects[effect][1]+".webp"} alt={"Prévia do efeito "+effects[effect][0]} referrerPolicy="no-referrer"/>
    </div> : <div className="cv-device"><img key={item.id+model} src={assets+phones[model][1]+".webp"} alt={phones[model][0]}/></div>}
-   <div className="cv-options" role="group" aria-label={pizza?"Trocar o sabor na prévia":"Trocar o aparelho na prévia"}>
-     {options.map((s,i)=><button key={s} type="button" aria-pressed={(pizza?mix:model)===i} onClick={()=>pizza?change(i):choose(i)}>{s}</button>)}
+   <div className="cv-options" role="group" aria-label={optionLabel+" na prévia"}>
+     {options.map((s,i)=><button key={s} type="button" aria-pressed={active===i} onClick={()=>update(i)}>{s}</button>)}
    </div>
    <div className="cv-posterfoot"><div aria-live="polite" aria-atomic="true"><span>{item.name}</span><h2>{item.title}</h2></div>
    <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.action+" • "+item.name}><Icon/></a></div>
@@ -173,7 +188,7 @@ export default function Curriculo(){
        <nav aria-label="Navegação do currículo" id="cv-links" className={menu?"cv-on":""} onClick={()=>toggle(false)}>
         <a href="#trajetoria">Experiências</a><a href="#sistemas">Sistemas</a><a href="#lideranca">Liderança</a><a href="#contato">Contato</a>
        </nav>
-       <a className="cv-save" href={cv} download>Baixar CV <Icon name="download"/></a>
+       <a className="cv-save" href={cv} download aria-label="Baixar currículo digital em PDF">Baixar CV <Icon name="download"/></a>
        <button className="cv-mobile" aria-label={menu?"Fechar menu":"Abrir menu"} aria-expanded={menu} aria-controls="cv-links" onClick={()=>toggle(!menu)}><Icon name={menu?"close":"menu"}/></button>
      </div>
    </header>
@@ -183,7 +198,7 @@ export default function Curriculo(){
        <h1>Lucas<br/>Oliveira<span>.</span></h1>
        <p className="cv-role">Gerente de Operações e Marketing</p>
        <p className="cv-lead"><strong>Crio a campanha que atrai o cliente e preparo a equipe para fechar a venda.</strong> Mantenho a OLI Marketing em atividade e busco uma posição de gerência para aplicar minha experiência em liderança, vendas, marketing e tecnologia no dia a dia de uma empresa.</p>
-       <div className="cv-actions"><a href="#sistemas" className="cv-btn">Ver sistemas <Icon name="down"/></a><Out url={root+"plano.pdf"}>Plano de 90 dias</Out></div>
+       <div className="cv-actions"><a href="#sistemas" className="cv-btn">Ver sistemas <Icon name="down"/></a><a href={printCv} download className="cv-link">Para imprimir <Icon name="download"/></a></div>
       </div>
       <Showcase/>
      </section>
@@ -203,15 +218,10 @@ export default function Curriculo(){
        <Kicker>Gestão de pessoas</Kicker><h2>Como eu lidero<span>.</span></h2>
        <div className="cv-columns">{leadership.map(([t,p])=><article key={t}><h3>{t}</h3><p>{p}</p></article>)}</div>
        <div className="cv-languages"><h3>Idiomas</h3><ul><li><strong>Inglês</strong> fluente</li><li><strong>Espanhol</strong> intermediário</li><li><strong>Russo</strong> iniciante</li></ul></div>
-       <div className="cv-plan">
-        <h3>Meus primeiros 90 dias na loja</h3>
-        <p>Um cliente pede uma reserva pelo WhatsApp e o turno do vendedor acaba. Quem assume a venda? Meu plano começa por situações como essa. Vou mapear onde os contatos se perdem, testar uma oferta com a equipe e medir o tempo de resposta, a conversão e o resultado da campanha.</p>
-        <Out kind="cv-btn" url={root+"plano.pdf"}>Abrir plano de 90 dias em PDF</Out>
-       </div>
      </div></section>
    </main>
    <footer id="contato" className="cv-wrap cv-section"><Kicker>Contato</Kicker><h2>Vamos conversar<span>?</span></h2>
    <div className="cv-address"><a href="mailto:unleashlucas@gmail.com">unleashlucas@gmail.com</a><a href="tel:+5511992977590">(11) 99297-7590</a><Out url={linked}>LinkedIn</Out></div>
-   <div className="cv-bottom"><a href={cv} download className="cv-link">Baixar currículo em PDF <Icon name="download"/></a><a className="cv-link" href="#topo">Voltar ao topo <Icon name="down"/></a></div></footer>
+   <div className="cv-bottom"><a href={cv} download className="cv-link">PDF digital <Icon name="download"/></a><a href={printCv} download className="cv-link">PDF para impressão <Icon name="download"/></a><a className="cv-link" href="#topo">Voltar ao topo <Icon name="down"/></a></div></footer>
  </div>
 }
