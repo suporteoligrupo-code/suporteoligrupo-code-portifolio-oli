@@ -41,7 +41,7 @@ const leadership = [
 const other = [
   {title:"Josucas Eletrônicos",topic:"Atendimento e sistemas",intro:"Propus a venda de celulares no boleto via PayJoy. Para a assistência técnica, criei um protótipo que registra a entrada do aparelho e permite ao cliente consultar a ordem de serviço por QR Code.",action:"Conhecer a proposta de venda no boleto",url:"https://josucas-eletronicos-guarulhos.vercel.app/boleto"},
   {title:"Manifesto Bar",topic:"Marketing de eventos",intro:"Analisei as atrações e a programação da casa para planejar a divulgação de cada show. Organizei o calendário, automatizei tarefas de comunicação e produzi peças, vídeos e campanhas de mídia paga.",action:"Conhecer o projeto",url:"/cases/manifesto-bar/"},
-  {title:"Supermercado Família",topic:"Comunicação de varejo",intro:"Criei um grupo de ofertas no WhatsApp com publicação restrita aos administradores. Organizei a semana por setor e defini como divulgar produtos, preços e prazos, da terça da padaria às ofertas de fim de semana."},
+  {id:"supermercado-familia",title:"Supermercado Família",topic:"Comunicação de varejo",intro:"Criei um grupo de ofertas no WhatsApp com publicação restrita aos administradores. Organizei a semana por setor e defini como divulgar produtos, preços e prazos, da terça da padaria às ofertas de fim de semana."},
   {title:"Revista Sauá",topic:"Direção editorial",intro:"Na Reserva Ibirapitanga, trabalhei na comunicação institucional e na produção da revista. Organizei os conteúdos, anúncios e a diagramação da edição para orientar a leitura dos moradores.",action:"Abrir a edição digital",url:"https://revista-saua.vercel.app/"},
 ];
 const demos = [
@@ -182,7 +182,7 @@ export default function Curriculo(){
       <div className="cv-intro"><Kicker>Guarulhos, São Paulo</Kicker>
        <h1>Lucas<br/>Oliveira<span>.</span></h1>
        <p className="cv-role">Gerente de Operações e Marketing</p>
-       <p className="cv-lead"><strong>Crio a campanha que atrai o cliente e preparo a equipe para fechar a venda.</strong> Comecei no balcão, cheguei à gerência e hoje também desenvolvo sistemas de venda e atendimento.</p>
+       <p className="cv-lead"><strong>Crio a campanha que atrai o cliente e preparo a equipe para fechar a venda.</strong> Mantenho a OLI Marketing em atividade e busco uma posição de gerência para aplicar minha experiência em liderança, vendas, marketing e tecnologia no dia a dia de uma empresa.</p>
        <div className="cv-actions"><a href="#sistemas" className="cv-btn">Ver sistemas <Icon name="down"/></a><Out url={root+"plano.pdf"}>Plano de 90 dias</Out></div>
       </div>
       <Showcase/>
@@ -195,7 +195,7 @@ export default function Curriculo(){
        <p>Também atuo como <strong>apresentador de vídeos publicitários</strong>. Levo para a câmera as dúvidas que ouço no balcão e apresento produtos, ofertas e lançamentos na linguagem de cada marca.</p></div>
        <Gallery/>
        <p className="cv-partners">Firmei parceria com o Flow, participei de ações com Yas Yassine e os Irmãos Piologo e tive projetos em destaque no Podpah.</p>
-       <div className="cv-other">{other.map(s=><article key={s.title}><Kicker>{s.topic}</Kicker><h3>{s.title}</h3><p>{s.intro}</p>{s.url&&<Out url={s.url}>{s.action}</Out>}</article>)}</div>
+       <div className="cv-other">{other.map(s=><article id={s.id} key={s.title}><Kicker>{s.topic}</Kicker><h3>{s.title}</h3><p>{s.intro}</p>{s.url&&<Out url={s.url}>{s.action}</Out>}</article>)}</div>
        <aside className="cv-ai"><h3>Inteligência artificial</h3><p>Uso ferramentas atuais de IA para criar campanhas, automatizar processos e desenvolver sistemas. <strong>Custeio as assinaturas que utilizo, sem repassar esse custo à empresa.</strong></p></aside>
        <div className="cv-extra"><h3>Outras demonstrações interativas</h3>{demos.map(([name,service,url])=><Out url={url} key={name} kind="cv-demo-link"><span>{name}</span><small>{service}</small></Out>)}</div>
      </section>
