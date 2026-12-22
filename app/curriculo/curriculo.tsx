@@ -7,13 +7,29 @@ const cv = root + "Lucas_Oliveira_Curriculo.pdf";
 const z = "https://zoinho-santa-isabel.vercel.app/";
 const linked = "https://br.linkedin.com/in/lucas-oliveira-790508310";
 const assets = root + "img/";
+const josucas = "https://josucas-eletronicos-guarulhos.vercel.app/celulares?pagamento=boleto#escolher";
+const metro = "https://metrocase-catalogo.vercel.app/celulares";
+const systems = [
+  { id:"josucas", logo:"josucas.svg", name:"Josucas Eletrônicos", title:"Celulares no boleto",
+    text:"Criei um catálogo em que o cliente filtra os aparelhos por preço e marca e leva a seleção para o atendimento no WhatsApp.",
+    action:"Ver celulares no boleto", url:josucas },
+  { id:"metro", logo:"metro-logo.png", name:"Metro Case", title:"Comparador de celulares",
+    text:"Desenvolvi um catálogo para comparar até três celulares lado a lado. O cliente vê as diferenças de preço, memória e câmera antes de escolher.",
+    action:"Comparar celulares", url:metro },
+  { id:"zoinho", logo:"zoinho.svg", name:"Pizzaria do Zoinho", title:"Delivery interativo 3D",
+    text:"Criei uma demonstração em que o cliente monta a pizza, vê o pedido em 3D e acompanha uma entrega simulada em Santa Isabel.",
+    action:"Montar uma pizza", url:z }
+];
+const phones = [
+  ["Moto G06","moto-g06"], ["POCO X8 Pro","poco-x8-pro"], ["Redmi Note 15 Pro","redmi-note-15-pro-5g"]
+];
 const sites: Record<string,string> = {
   "rico-games": "https://www.ricogames.com.br/",
-  "metro-case": "https://metro-case.vercel.app/",
+  "metro-case": metro,
   "divertida-geek": "https://divertida-geek-experience.vercel.app/",
 };
 const steps = [
-  { name:"Montar o pedido", url:z, intro:"Criei um cardápio interativo com 114 sabores de pizza grande e 24 opções de borda. Combine até quatro sabores, escolha a bebida e veja sua pizza em 3D, do forno à caixa.", cta:"Montar uma pizza" },
+  { name:"Montar o pedido", url:z, intro:"Organizei o cardápio com 114 opções de pizza grande e 24 bordas. Combine até quatro sabores, escolha a bebida e veja sua pizza em 3D, do forno à caixa.", cta:"Montar uma pizza" },
   { name:"Simular o atendimento", url:z+"atendimento/", intro:"Modelei uma conversa de WhatsApp em que o cliente escreve do jeito que fala. Toque em enviar para pedir o cardápio, alterar o pedido e conferir a comanda que chega à cozinha.", cta:"Testar a conversa" },
   { name:"Acompanhar a entrega", url:z+"entrega/?bairro=monte-negro", intro:"Desenhei o acompanhamento por bairro em Santa Isabel. Veja o trajeto até Monte Negro, abra o mapa e inclua uma parada para comparar as rotas. O entregador é simulado.", cta:"Ver a rota de entrega" },
 ];
@@ -23,7 +39,7 @@ const leadership = [
   ["Comunicação entre lojas","Uma meta pode ser a mesma para duas lojas, mas as equipes e o estoque podem ser diferentes. Ajusto a orientação a cada unidade, explico o motivo das decisões e verifico se o time tem o que precisa para executar."],
 ];
 const other = [
-  {title:"Josucas Eletrônicos",topic:"Atendimento e sistemas",intro:"Desenvolvi a proposta de venda de celulares no boleto via PayJoy. Na assistência técnica, desenhei um protótipo que acompanha cada aparelho do balcão à devolução, com ordem de serviço e consulta por QR Code.",action:"Ver a campanha",url:"https://josucas-eletronicos-guarulhos.vercel.app/"},
+  {title:"Josucas Eletrônicos",topic:"Atendimento e sistemas",intro:"Propus a venda de celulares no boleto via PayJoy. Para a assistência técnica, criei um protótipo que registra a entrada do aparelho e permite ao cliente consultar a ordem de serviço por QR Code.",action:"Conhecer a proposta de venda no boleto",url:"https://josucas-eletronicos-guarulhos.vercel.app/boleto"},
   {title:"Manifesto Bar",topic:"Marketing de eventos",intro:"Analisei as atrações e a programação da casa para planejar a divulgação de cada show. Organizei o calendário, automatizei tarefas de comunicação e produzi peças, vídeos e campanhas de mídia paga.",action:"Conhecer o projeto",url:"/cases/manifesto-bar/"},
   {title:"Supermercado Família",topic:"Comunicação de varejo",intro:"Criei um grupo de ofertas no WhatsApp com publicação restrita aos administradores. Organizei a semana por setor e defini como divulgar produtos, preços e prazos, da terça da padaria às ofertas de fim de semana."},
   {title:"Revista Sauá",topic:"Direção editorial",intro:"Na Reserva Ibirapitanga, trabalhei na comunicação institucional e na produção da revista. Organizei os conteúdos, anúncios e a diagramação da edição para orientar a leitura dos moradores.",action:"Abrir a edição digital",url:"https://revista-saua.vercel.app/"},
@@ -42,16 +58,68 @@ function Out({url,children,kind="cv-link"}:{url:string,children:React.ReactNode,
 }
 function count(n:number){return String(n).padStart(2,"0")}
 function Kicker({children}:{children:React.ReactNode}){return <p className="cv-label">{children}</p>}
-function Plate(){
+function Showcase(){
+ const [index,select]=useState(0);
  const [mix,change]=useState(1);
- return <div className="cv-poster" aria-label="Prévia interativa do delivery do Zoinho">
-   <div className="cv-posttop"><img alt="Zoinho" src={assets+"zoinho.svg"}/><span>Projeto em destaque</span></div>
-   <div className="cv-food" data-mix={mix}>
-     <div className="cv-pie"><img className="cv-tomato" src={assets+"marguerita.webp"} alt=""/><img className="cv-sausage" src={assets+"pizza.webp"} alt=""/></div>
+ const [model,choose]=useState(0);
+ const item=systems[index];
+ const pizza=item.id==="zoinho";
+ const options=pizza ? ["Eldorado","Meio a meio","Marguerita"] : phones.map(p=>p[0]);
+ const move=(dir:number)=>{
+   const target=(index+dir+systems.length)%systems.length;
+   select(target);
+   choose(target);
+ };
+ return <div className="cv-poster" data-project={item.id} role="region" aria-label="Prévia dos sistemas desenvolvidos">
+   <div className="cv-posttop">
+     <img alt={item.name} src={assets+item.logo}/>
+     <div className="cv-pager">
+       <button type="button" onClick={()=>move(-1)} aria-label="Projeto anterior"><Icon name="back"/></button>
+       <span>{count(index+1)} / {count(systems.length)}</span>
+       <button type="button" onClick={()=>move(1)} aria-label="Próximo projeto"><Icon name="arrow"/></button>
+     </div>
    </div>
-   <div className="cv-options" role="group" aria-label="Trocar o sabor na prévia">{["Eldorado","Meio a meio","Marguerita"].map((s,i)=><button key={s} type="button" aria-pressed={mix===i} onClick={()=>change(i)}>{s}</button>)}</div>
-   <div className="cv-posterfoot"><div><span>Pizzaria do Zoinho</span><h2>Delivery interativo 3D</h2></div><a href="#zoinho" aria-label="Conhecer o delivery interativo do Zoinho"><Icon name="down"/></a></div>
+   {pizza ? <div className="cv-food" data-mix={mix}>
+     <div className="cv-pie"><img className="cv-tomato" src={assets+"marguerita.webp"} alt=""/><img className="cv-sausage" src={assets+"pizza.webp"} alt=""/></div>
+   </div> : <div className="cv-device"><img key={item.id+model} src={assets+phones[model][1]+".webp"} alt={phones[model][0]}/></div>}
+   <div className="cv-options" role="group" aria-label={pizza?"Trocar o sabor na prévia":"Trocar o aparelho na prévia"}>
+     {options.map((s,i)=><button key={s} type="button" aria-pressed={(pizza?mix:model)===i} onClick={()=>pizza?change(i):choose(i)}>{s}</button>)}
+   </div>
+   <div className="cv-posterfoot"><div aria-live="polite" aria-atomic="true"><span>{item.name}</span><h2>{item.title}</h2></div>
+   <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.action+" • "+item.name}><Icon/></a></div>
  </div>
+}
+function Systems(){
+ const detail=useRef<HTMLDetailsElement>(null);
+ useEffect(()=>{
+   const openDetail=()=>{
+     if(location.hash!=="#zoinho" || !detail.current) return;
+     detail.current.open=true;
+     detail.current.scrollIntoView({block:"start"});
+   };
+   openDetail();
+   window.addEventListener("hashchange",openDetail);
+   return ()=>window.removeEventListener("hashchange",openDetail);
+ },[]);
+ return <section className="cv-z" id="sistemas">
+   <div className="cv-wrap cv-section">
+     <Kicker>Desenvolvimento de produtos</Kicker>
+     <h2>Sistemas que desenvolvi<span>.</span></h2>
+     <div className="cv-systems">{systems.map(item=><article key={item.id}>
+       <h3>{item.name}</h3>
+       <p>{item.text}</p>
+       <Out url={item.url}>{item.action}</Out>
+     </article>)}</div>
+     <details ref={detail} id="zoinho" className="cv-case">
+       <summary>Como funciona o delivery do Zoinho <Icon name="plus"/></summary>
+       <div className="cv-zlead"><p>Na demonstração, a pizza que o cliente monta é a mesma que aparece no forno e na caixa. Cada etapa pode ser testada separadamente.</p>
+       <Out url={z+"apresentacao/"} kind="cv-btn">Assistir aos filmes</Out></div>
+       <div className="cv-test"><div className="cv-shots"><img src={assets+"pedido.webp"} loading="lazy" alt="Telas do pedido, da pizza no forno e da entrega em 3D"/></div>
+       <div className="cv-sections">{steps.map((s,i)=><article key={s.url}><span>{count(i+1)}</span><div><h3>{s.name}</h3><p>{s.intro}</p><Out url={s.url}>{s.cta}</Out></div></article>)}</div></div>
+       <p className="cv-demo">Os pedidos, o pagamento e a localização do entregador são simulados.</p>
+     </details>
+   </div>
+ </section>
 }
 function Timeline(){
  const [open,set]=useState(0);
@@ -65,14 +133,14 @@ function Timeline(){
    return ()=>window.removeEventListener("hashchange",show);
  },[]);
  return <section className="cv-wrap cv-section" id="trajetoria">
-   <div className="cv-heading"><div><Kicker>Experiência profissional</Kicker><h2>Minha trajetória<span>.</span></h2></div><p>Abra cada empresa para acompanhar minhas decisões e entregas, etapa por etapa.</p></div>
+   <div className="cv-heading"><div><Kicker>Experiência profissional</Kicker><h2>Minha trajetória<span>.</span></h2></div><p>Selecione uma empresa para ver como organizei as vendas, preparei a equipe ou lancei um produto.</p></div>
    <div className="cv-jobs">{jobs.map((job,i)=><article className="cv-job" id={job.id} key={job.id}>
      <h3><button aria-expanded={open===i} aria-controls={"body-"+job.id} onClick={()=>change(open===i?-1:i,open!==i)}><span>{job.period}</span><strong>{job.company}</strong><span>{job.role}</span><i><Icon name="plus"/></i></button></h3>
      <div className="cv-details" id={"body-"+job.id} hidden={open!==i}>
        <p className="cv-hook">{job.hook}</p>
        <ol>{job.steps.map((s,k)=><li key={s.title}><span>{count(k+1)}</span><h4>{s.title}</h4><p>{s.body}</p></li>)}</ol>
-       <div className="cv-jobfoot">{sites[job.id]?<Out url={sites[job.id]}>Abrir site da {job.company}</Out>:<span/>}
-       {i<jobs.length-1?<button className="cv-link" onClick={()=>{change(i+1,true);document.querySelector<HTMLButtonElement>("#"+jobs[i+1].id+" h3 button")?.focus({preventScroll:true})}}>Próxima experiência <Icon name="arrow"/></button>:<a className="cv-link" href="#zoinho">Explorar projetos <Icon name="down"/></a>}</div>
+       <div className="cv-jobfoot">{sites[job.id]?<Out url={sites[job.id]}>{job.id==="metro-case"?"Abrir catálogo da Metro Case":"Abrir site da "+job.company}</Out>:<span/>}
+       {i<jobs.length-1?<button className="cv-link" onClick={()=>{change(i+1,true);document.querySelector<HTMLButtonElement>("#"+jobs[i+1].id+" h3 button")?.focus({preventScroll:true})}}>Próxima experiência <Icon name="arrow"/></button>:<a className="cv-link" href="#sistemas">Explorar projetos <Icon name="down"/></a>}</div>
      </div>
    </article>)}</div>
  </section>
@@ -103,7 +171,7 @@ export default function Curriculo(){
      <div className="cv-wrap cv-bar">
        <a className="cv-id" href="#topo" onClick={()=>toggle(false)}><img src="/lucas-linkedin.jpg" width="46" height="46" alt=""/>Lucas Oliveira</a>
        <nav aria-label="Navegação do currículo" id="cv-links" className={menu?"cv-on":""} onClick={()=>toggle(false)}>
-        <a href="#trajetoria">Experiências</a><a href="#zoinho">Projetos</a><a href="#lideranca">Liderança</a><a href="#contato">Contato</a>
+        <a href="#trajetoria">Experiências</a><a href="#sistemas">Sistemas</a><a href="#lideranca">Liderança</a><a href="#contato">Contato</a>
        </nav>
        <a className="cv-save" href={cv} download>Baixar CV <Icon name="download"/></a>
        <button className="cv-mobile" aria-label={menu?"Fechar menu":"Abrir menu"} aria-expanded={menu} aria-controls="cv-links" onClick={()=>toggle(!menu)}><Icon name={menu?"close":"menu"}/></button>
@@ -114,38 +182,32 @@ export default function Curriculo(){
       <div className="cv-intro"><Kicker>Guarulhos, São Paulo</Kicker>
        <h1>Lucas<br/>Oliveira<span>.</span></h1>
        <p className="cv-role">Gerente de Operações e Marketing</p>
-       <p className="cv-lead">Comecei no balcão de uma loja de games. Hoje, lidero equipes, crio produtos e desenvolvo sistemas para resolver problemas que conheço de perto.</p>
-       <div className="cv-actions"><a href="#trajetoria" className="cv-btn">Ver trajetória <Icon name="down"/></a><a href="#contato" className="cv-link">Falar comigo <Icon/></a></div>
+       <p className="cv-lead"><strong>Crio a campanha que atrai o cliente e preparo a equipe para fechar a venda.</strong> Comecei no balcão, cheguei à gerência e hoje também desenvolvo sistemas de venda e atendimento.</p>
+       <div className="cv-actions"><a href="#sistemas" className="cv-btn">Ver sistemas <Icon name="down"/></a><Out url={root+"plano.pdf"}>Plano de 90 dias</Out></div>
       </div>
-      <Plate/>
+      <Showcase/>
      </section>
-     <dl className="cv-wrap cv-nums">{[["15","anos de experiência no varejo"],["20","pessoas lideradas em média, entre lojas"],["30+","clientes atendidos pela OLI Marketing"]].map(([n,t])=><div key={n}><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
+     <dl className="cv-wrap cv-nums">{[["15","anos de experiência no varejo"],["20","pessoas sob minha liderança, em média"],["30+","clientes atendidos pela OLI Marketing"]].map(([n,t])=><div key={n}><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
      <Timeline/>
-     <section id="zoinho" className="cv-z">
-       <div className="cv-wrap cv-section">
-         <Kicker>Criação de produto digital</Kicker>
-         <h2>Da pizza à entrega<span>.</span></h2>
-         <div className="cv-zlead"><p>Para a Pizzaria do Zoinho, em Santa Isabel, desenvolvi um sistema de delivery interativo. A mesma pizza que o cliente monta aparece no forno e na caixa. A conversa, o pedido e o trajeto podem ser testados separadamente.</p>
-         <Out url={z+"apresentacao/"} kind="cv-btn">Assistir aos filmes</Out></div>
-         <div className="cv-test"><div className="cv-shots"><img src={assets+"pedido.webp"} loading="lazy" alt="Telas do pedido, da pizza no forno e da entrega em 3D"/></div>
-         <div className="cv-sections">{steps.map((s,i)=><article key={s.url}><span>{count(i+1)}</span><div><h3>{s.name}</h3><p>{s.intro}</p><Out url={s.url}>{s.cta}</Out></div></article>)}</div></div>
-         <p className="cv-demo">Demonstração interativa. Os pedidos, o pagamento e a localização do entregador são simulados.</p>
-       </div>
-     </section>
+     <Systems/>
      <section className="cv-wrap cv-section" id="projetos">
        <div className="cv-heading"><div><Kicker>Marketing e comunicação</Kicker><h2>Trabalhos selecionados<span>.</span></h2></div>
        <p>Também atuo como <strong>apresentador de vídeos publicitários</strong>. Levo para a câmera as dúvidas que ouço no balcão e apresento produtos, ofertas e lançamentos na linguagem de cada marca.</p></div>
        <Gallery/>
        <p className="cv-partners">Firmei parceria com o Flow, participei de ações com Yas Yassine e os Irmãos Piologo e tive projetos em destaque no Podpah.</p>
        <div className="cv-other">{other.map(s=><article key={s.title}><Kicker>{s.topic}</Kicker><h3>{s.title}</h3><p>{s.intro}</p>{s.url&&<Out url={s.url}>{s.action}</Out>}</article>)}</div>
-       <aside className="cv-ai"><h3>Inteligência artificial</h3><p>Uso ferramentas atuais de IA para criar campanhas, automatizar processos e desenvolver sistemas. <strong>Eu pago as assinaturas que utilizo nesse trabalho, sem repassar esse custo à empresa.</strong></p></aside>
+       <aside className="cv-ai"><h3>Inteligência artificial</h3><p>Uso ferramentas atuais de IA para criar campanhas, automatizar processos e desenvolver sistemas. <strong>Custeio as assinaturas que utilizo, sem repassar esse custo à empresa.</strong></p></aside>
        <div className="cv-extra"><h3>Outras demonstrações interativas</h3>{demos.map(([name,service,url])=><Out url={url} key={name} kind="cv-demo-link"><span>{name}</span><small>{service}</small></Out>)}</div>
      </section>
      <section className="cv-leadership" id="lideranca"><div className="cv-wrap cv-section">
        <Kicker>Gestão de pessoas</Kicker><h2>Como eu lidero<span>.</span></h2>
        <div className="cv-columns">{leadership.map(([t,p])=><article key={t}><h3>{t}</h3><p>{p}</p></article>)}</div>
        <div className="cv-languages"><h3>Idiomas</h3><ul><li><strong>Inglês</strong> fluente</li><li><strong>Espanhol</strong> intermediário</li><li><strong>Russo</strong> iniciante</li></ul></div>
-       <a className="cv-btn" href={root+"plano.pdf"} target="_blank" rel="noopener noreferrer">Meu plano para os primeiros 90 dias <Icon/></a>
+       <div className="cv-plan">
+        <h3>Meus primeiros 90 dias na loja</h3>
+        <p>Um cliente pede uma reserva pelo WhatsApp e o turno do vendedor acaba. Quem assume a venda? Meu plano começa por situações como essa. Vou mapear onde os contatos se perdem, testar uma oferta com a equipe e medir o tempo de resposta, a conversão e o resultado da campanha.</p>
+        <Out kind="cv-btn" url={root+"plano.pdf"}>Abrir plano de 90 dias em PDF</Out>
+       </div>
      </div></section>
    </main>
    <footer id="contato" className="cv-wrap cv-section"><Kicker>Contato</Kicker><h2>Vamos conversar<span>?</span></h2>
