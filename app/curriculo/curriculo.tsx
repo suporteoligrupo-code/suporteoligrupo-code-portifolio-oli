@@ -134,8 +134,9 @@ export default function Curriculo(){
      </section>
      <section className="cv-wrap cv-section" id="projetos">
        <div className="cv-heading"><div><Kicker>Marketing e comunicação</Kicker><h2>Trabalhos selecionados<span>.</span></h2></div>
-       <p>Firmei parceria com o Flow, participei de ações com Yas Yassine e os Irmãos Piologo e tive projetos em destaque no Podpah.</p></div>
+       <p>Também atuo como <strong>apresentador de vídeos publicitários</strong>. Levo para a câmera as dúvidas que ouço no balcão e apresento produtos, ofertas e lançamentos na linguagem de cada marca.</p></div>
        <Gallery/>
+       <p className="cv-partners">Firmei parceria com o Flow, participei de ações com Yas Yassine e os Irmãos Piologo e tive projetos em destaque no Podpah.</p>
        <div className="cv-other">{other.map(s=><article key={s.title}><Kicker>{s.topic}</Kicker><h3>{s.title}</h3><p>{s.intro}</p>{s.url&&<Out url={s.url}>{s.action}</Out>}</article>)}</div>
        <aside className="cv-ai"><h3>Inteligência artificial</h3><p>Uso ferramentas atuais de IA para criar campanhas, automatizar processos e desenvolver sistemas. <strong>Eu pago as assinaturas que utilizo nesse trabalho, sem repassar esse custo à empresa.</strong></p></aside>
        <div className="cv-extra"><h3>Outras demonstrações interativas</h3>{demos.map(([name,service,url])=><Out url={url} key={name} kind="cv-demo-link"><span>{name}</span><small>{service}</small></Out>)}</div>
